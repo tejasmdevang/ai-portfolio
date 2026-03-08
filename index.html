@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tejas Manjunatha Devang | Backend Software Engineer</title>
+  <meta name="description" content="Backend Software Engineer with experience in Java, Spring Boot, REST APIs, and cloud technologies. Open to opportunities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f1419;
+      --bg-secondary: #1a1f26;
+      --bg-card: #232a33;
+      --text-primary: #f0f2f5;
+      --text-secondary: #9ca3af;
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-muted: rgba(14, 165, 233, 0.12);
+      --border: #2d3748;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0.875rem 1.5rem;
+      background: rgba(15, 20, 25, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav .logo span { color: var(--accent); }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    section h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5rem;
+      padding-bottom: 4rem;
+    }
+
+    #hero .hero-content { max-width: 640px; }
+
+    #hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    #hero .role {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    #hero .hero-ctas {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--accent-muted);
+    }
+
+    /* Professional Summary */
+    #summary {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    #summary .summary-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    #summary .summary-card p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    #summary .summary-card p + p { margin-top: 1rem; }
+
+    /* Technical Skills */
+    #skills { padding-top: 3rem; padding-bottom: 3rem; }
+
+    #skills .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    #skills .skill-group {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+
+    #skills .skill-group h3 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+
+    #skills .skill-group ul {
+      list-style: none;
+    }
+
+    #skills .skill-group li {
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      color: var(--text-primary);
+    }
+
+    #skills .skill-group li::before {
+      content: '▹ ';
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Work Experience */
+    #experience { padding-top: 3rem; padding-bottom: 3rem; }
+
+    #experience .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border);
+    }
+
+    #experience .timeline-item {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+
+    #experience .timeline-item:last-child { padding-bottom: 0; }
+
+    #experience .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 0.4rem;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 2px solid var(--bg-primary);
+    }
+
+    #experience .timeline-item h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    #experience .timeline-item .company {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    #experience .timeline-item .date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    #experience .timeline-item p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Featured Projects */
+    #projects { padding-top: 3rem; padding-bottom: 3rem; }
+
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    #projects .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    #projects .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    #projects .project-card .project-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #projects .project-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    #projects .project-card .project-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    #projects .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    #projects .project-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    #projects .project-card .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      background: var(--bg-card);
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+
+    /* Resume Download */
+    #resume {
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    #resume .section-label { margin-bottom: 0.5rem; }
+
+    #resume p {
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #resume .btn { margin: 0 auto; }
+
+    /* Contact */
+    #contact {
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    #contact .contact-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #contact p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    #contact .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    #contact .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    #contact .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 260px;
+        height: 100vh;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 4rem 1.5rem 1.5rem;
+        border-left: 1px solid var(--border);
+        transition: right 0.25s ease;
+      }
+
+      nav ul.open { right: 0; }
+
+      .nav-toggle { display: block; z-index: 1001; }
+
+      section { padding: 2.5rem 1.25rem; }
+
+      #hero h1 { font-size: 2rem; }
+
+      #hero .hero-ctas { flex-direction: column; }
+
+      .btn { justify-content: center; }
+
+      #skills .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="logo">Tejas<span>.</span>Dev</a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleNav()">☰</button>
+      <ul id="nav-menu">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#skills">Technical Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Tejas Manjunatha Devang</h1>
+      <p class="role">Backend Software Engineer</p>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 520px;">
+        Building scalable services and APIs. Experienced with Java, Spring Boot, and cloud technologies.
+      </p>
+      <div class="hero-ctas">
+        <a href="#resume" class="btn btn-primary">Download Resume</a>
+        <a href="#contact" class="btn btn-outline">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <p class="section-label">Professional Summary</p>
+    <h2>About Me</h2>
+    <div class="summary-card">
+      <p>
+        Backend Software Engineer with experience designing and delivering scalable services and REST APIs for enterprise clients. 
+        Proficient in Java, Spring Boot, Python, SQL, and cloud platforms (AWS). I focus on clean architecture, performance, and maintainable code, and work effectively in agile, cross-functional teams.
+      </p>
+      <p>
+        Previously at Accenture and Syracuse University. Open to backend and full-stack opportunities where I can contribute to high-impact systems.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">Technical Skills</p>
+    <h2>Skills & Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <ul>
+          <li>Java</li>
+          <li>Python</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend & APIs</h3>
+        <ul>
+          <li>Spring Boot</li>
+          <li>REST APIs</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Data & Infrastructure</h3>
+        <ul>
+          <li>Databases</li>
+          <li>Docker</li>
+          <li>AWS</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>DevOps & Tools</h3>
+        <ul>
+          <li>CI/CD</li>
+          <li>Git</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="section-label">Work Experience</p>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Software Engineer</h3>
+        <div class="company">Accenture</div>
+        <div class="date">Present</div>
+        <p>Designing and building scalable backend services and APIs for enterprise clients. Collaborating with cross-functional teams and following agile practices.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Associate Software Engineer</h3>
+        <div class="company">Accenture</div>
+        <div class="date">2023 – 2024</div>
+        <p>Developed and maintained software solutions, contributed to full-stack and backend projects, and participated in code reviews and agile delivery.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Software Engineer Intern</h3>
+        <div class="company">Syracuse University</div>
+        <div class="date">2022 – 2023</div>
+        <p>Hands-on software development and research support in academic technology projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">Featured Projects</p>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <h3>University Admission Analytics Platform</h3>
+        </div>
+        <div class="project-body">
+          <p>Backend and analytics for university admissions: data ingestion, APIs, and reporting to support enrollment decisions.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Mental Health Support Platform</h3>
+        </div>
+        <div class="project-body">
+          <p>Backend services and APIs for a mental health support platform—resources, tracking, and secure access.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">AWS</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-header">
+          <h3>E-Commerce Order Management System</h3>
+        </div>
+        <div class="project-body">
+          <p>Order management backend: order lifecycle, inventory, and fulfillment workflows with APIs and persistence.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <p class="section-label">Resume</p>
+    <h2>Download Resume</h2>
+    <p>Get a single-page overview of my experience, skills, and education.</p>
+    <a href="#" class="btn btn-primary" id="resume-download" download>Download PDF</a>
+  </section>
+
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Contact</p>
+      <h2>Get in Touch</h2>
+      <p>Open to new opportunities and conversations. Reach out via LinkedIn, GitHub, or email.</p>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:tejas@example.com">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Tejas Manjunatha Devang · Backend Software Engineer</p>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('nav-menu').classList.toggle('open');
+    }
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-menu').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
